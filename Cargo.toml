@@ -1,0 +1,30 @@
+[package]
+name = "pcf8576c-stm32"
+version = "0.1.0"
+authors = ["nuclearcodecat <96541955+nuclearcodecat@users.noreply.github.com>"]
+edition = "2024"
+
+[[bin]]
+name = "pcf8576c-stm32"
+test = false
+doctest = false
+bench = false
+
+[dependencies]
+cortex-m = { version = "0.7.7", features = ["critical-section-single-core"] }
+cortex-m-rt = "0.7.5"
+defmt = "1.0.1"
+defmt-rtt = "1.0.0"
+panic-probe = { version = "1.0.0", features = ["defmt"] }
+nb = "1.1.0"
+heapless = { version = "0.9.1", features = ["defmt"] }
+
+[dependencies.stm32f1xx-hal]
+version = "0.11.0"
+features = ["stm32f103", "medium", "defmt"]
+
+[profile.dev.package."*"]
+opt-level = "s"
+
+[profile.release]
+debug = 2
